@@ -1,0 +1,43 @@
+# OLTA Stellar contracts: Soroban workspace (testnet only, unaudited).
+# Pinned versions: soroban-sdk =29.0.1 (latest stable on crates.io on 21 November 2026).
+# One target/ directory for the whole workspace (ignored by git).
+[workspace]
+resolver = "2"
+members = [
+    "contracts/oracle-median",
+    "contracts/combo-router",
+    "contracts/rebalance-guard",
+    "crates/interfaces",
+    "test-support/mocks",
+    "test-support/defindex-bench",
+    "tools/spec-shaker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[workspace.dependencies]
+soroban-sdk = { version = "=29.0.1" }
+interfaces = { path = "crates/interfaces" }
+mocks = { path = "test-support/mocks" }
+defindex-bench = { path = "test-support/defindex-bench" }
+# Property tests: dev-dependency only, without fork or timeout support (not needed here).
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+# Wasm profile, same settings as DeFindex and Reflector: smallest size, overflow checks kept.
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true

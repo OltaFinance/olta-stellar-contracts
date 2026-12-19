@@ -1,0 +1,19 @@
+[package]
+name = "defindex-bench"
+description = "Runs the deployed DeFindex vault wasm (fetched at test time, not stored here) inside the Soroban test environment, with DeFindex invariant tests. Tests only, never deployed."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+interfaces = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+mocks = { workspace = true }
+proptest = { workspace = true }

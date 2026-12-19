@@ -1,0 +1,19 @@
+[package]
+name = "oracle-median"
+description = "Median price of Reflector and RedStone (SEP-40 feeds) with staleness and deviation guards."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+interfaces = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+mocks = { workspace = true }
+proptest = { workspace = true }

@@ -1,0 +1,20 @@
+[package]
+name = "rebalance-guard"
+description = "Price guard for DeFindex rebalances: minimum received computed from oracle-median, volume cap and cooldown. Holds the RebalanceManager role."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+interfaces = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+mocks = { workspace = true }
+proptest = { workspace = true }
+defindex-bench = { workspace = true }

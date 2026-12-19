@@ -1,0 +1,25 @@
+# Build output
+target/
+**/test_snapshots/
+
+# Third-party binaries fetched at test time (DeFindex vault wasm, GPL-3.0): never committed
+test-support/defindex-bench/wasm/
+*.wasm
+
+# Secrets: never committed
+.secret*
+.env
+.env.*
+*.key
+*.pem
+keypair*.json
+*secret*.json
+.seance-cles-etat*.json
+.stellar/
+identity/
+
+# Local tooling
+node_modules/
+.DS_Store
+.idea/
+.vscode/

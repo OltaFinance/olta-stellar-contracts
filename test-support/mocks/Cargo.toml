@@ -1,0 +1,13 @@
+[package]
+name = "mocks"
+description = "Test mocks (SEP-40 oracle, Soroswap router and pair, DeFindex vault, strategy). Used by cargo test only, never deployed."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }

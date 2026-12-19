@@ -1,0 +1,5 @@
+# Pinned toolchain for the contracts: wasm32v1-none target, clippy and rustfmt.
+[toolchain]
+channel = "1.99.1"
+targets = ["wasm32v1-none"]
+components = ["clippy", "rustfmt"]

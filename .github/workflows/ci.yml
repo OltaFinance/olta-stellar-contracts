@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml pins 1.99.1 with the wasm32v1-none target, clippy and rustfmt.
+      # rustup on the runner installs it on the first cargo call.
+      - name: Toolchain
+        run: rustup show
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      # The DeFindex vault binary is GPL-3.0 and is not stored here: fetched read only, sha256 checked.
+      - name: Fetch DeFindex vault wasm
+        run: node scripts/fetch-defindex-wasm.mjs
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Wasm build
+        run: scripts/build-wasm.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wasm
+          path: |
+            target/wasm32v1-none/release/oracle_median.wasm
+            target/wasm32v1-none/release/combo_router.wasm
+            target/wasm32v1-none/release/rebalance_guard.wasm

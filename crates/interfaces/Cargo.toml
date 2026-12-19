@@ -1,0 +1,13 @@
+[package]
+name = "interfaces"
+description = "Interfaces of the third-party contracts called by OLTA (DeFindex, Soroswap, SEP-40) and of oracle-median. Library only, no contract."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
