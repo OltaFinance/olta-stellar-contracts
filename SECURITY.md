@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately to **security@olta.finance** <!-- TODO: confirm this mailbox exists before publication -->. Do not open a public issue.
+Please report vulnerabilities privately to **business@olta.finance**, with "Security" in the subject. Do not open a public issue.
 
 Include a description, the affected contract and function, steps to reproduce (a failing test is ideal) and the impact you expect. We aim to acknowledge reports within five working days.
 
