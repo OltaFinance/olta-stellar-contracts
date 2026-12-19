@@ -10,4 +10,4 @@ Thank you for your interest. This repository is maintained by a small team, so t
 - Security issues go to the address in [SECURITY.md](SECURITY.md), not to a public issue.
 - State your use of AI in every pull request: which tool and for which part. If you used none, say so.
 
-The license of this repository is not decided yet. Please wait for it before sending code.
+This repository is licensed under the Apache License 2.0. By sending a contribution you agree that it is licensed under the same terms.

@@ -158,7 +158,7 @@ The Stellar testnet will be reset on December 16, 2026. These addresses stop res
 
 ### Responsible disclosure
 
-Please report vulnerabilities privately to **security@olta.finance** <!-- TODO: confirm this mailbox exists before publication --> and do not open a public issue. See [SECURITY.md](SECURITY.md).
+Please report vulnerabilities privately to **business@olta.finance**, with "Security" in the subject, and do not open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Glossary of identifiers
 
